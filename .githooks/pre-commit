@@ -1,0 +1,20 @@
+#!/bin/sh
+#
+# Pre-commit hook: reject staged files larger than 500KB
+
+MAX_SIZE=500000  # 500KB in bytes
+has_error=0
+
+for file in $(git diff --cached --name-only --diff-filter=ACM); do
+    size=$(git cat-file -s ":$file" 2>/dev/null || echo 0)
+    if [ "$size" -gt "$MAX_SIZE" ]; then
+        echo "Blocked: $file is $(($size / 1024))KB (limit: $(($MAX_SIZE / 1024))KB)"
+        has_error=1
+    fi
+done
+
+if [ "$has_error" -eq 1 ]; then
+    echo ""
+    echo "To bypass this check: git commit --no-verify"
+    exit 1
+fi

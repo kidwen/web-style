@@ -44,7 +44,7 @@
         "@kidwen/eslint-config-angular": "^18.0.0",
         "@nx/angular": "20.5.0",
         "@nx/workspace": "20.5.0",
-        "@schematics/angular": "18.2.13",
+        "@schematics/angular": "22.3.2",
         "@types/estree": "^1.0.0",
         "@types/jasmine": "^5.1.4",
         "@types/jasminewd2": "^2.0.8",

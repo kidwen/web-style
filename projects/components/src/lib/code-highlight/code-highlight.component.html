@@ -1,0 +1,6 @@
+<div class="code-block">
+    @if (lineNumbers()) {
+        <pre class="line-numbers" aria-hidden="true">{{ numbers() }}</pre>
+    }
+    <pre class="source"><code [innerHTML]="highlightedCode()"></code></pre>
+</div>

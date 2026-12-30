@@ -1,16 +1,12 @@
 <mat-tab-group dynamicHeight mat-align-tabs="center">
     <mat-tab label="flex">
-        <pre>
-            <code [highlightAuto]="flexCode" lineNumbers></code>
-        </pre>
+        <lib-code-highlight [code]="flexCode" language="css" lineNumbers />
         <div class="content flex mat-elevation-z4">
             content
         </div>
     </mat-tab>
     <mat-tab label="table">
-        <pre>
-            <code [highlightAuto]="tableCode" lineNumbers></code>
-        </pre>
+        <lib-code-highlight [code]="tableCode" language="css" lineNumbers />
         <div class="content table mat-elevation-z4">
             <div class="cell">
                 content
@@ -18,9 +14,7 @@
         </div>
     </mat-tab>
     <mat-tab label="absolute">
-        <pre>
-            <code [highlightAuto]="absoluteCode" lineNumbers></code>
-        </pre>
+        <lib-code-highlight [code]="absoluteCode" language="css" lineNumbers />
         <div class="content relative mat-elevation-z4">
             <div class="absolute">
                 content
@@ -28,9 +22,7 @@
         </div>
     </mat-tab>
     <mat-tab label="absolute-margin-auto">
-        <pre>
-            <code [highlightAuto]="absoluteMarginAutoCode" lineNumbers></code>
-        </pre>
+        <lib-code-highlight [code]="absoluteMarginAutoCode" language="css" lineNumbers />
         <div class="content relative mat-elevation-z4">
             <div class="absolute-margin-auto mat-elevation-z3"></div>
         </div>

@@ -23,6 +23,7 @@
             "dom"
         ],
         "paths": {
+            "@kidwen/components": ["./projects/components/src/public-api.ts"],
             "@kidwen/layout": [
                 "./projects/layout/src/public-api.ts"
             ],

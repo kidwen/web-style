@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { animationFrameScheduler, asyncScheduler, ReplaySubject, SchedulerAction, Subject, Subscription, takeUntil } from 'rxjs';
-import { HighlightAuto } from 'ngx-highlightjs';
-import { HighlightLineNumbers } from 'ngx-highlightjs/line-numbers';
+import { CodeHighlightComponent } from '@kidwen/components';
 import { JsonPipe } from '@angular/common';
 import { code } from './rxjs.code';
 
@@ -16,8 +15,7 @@ let div: HTMLDivElement | null = null;
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [
-        HighlightAuto,
-        HighlightLineNumbers,
+        CodeHighlightComponent,
         JsonPipe,
     ],
 })

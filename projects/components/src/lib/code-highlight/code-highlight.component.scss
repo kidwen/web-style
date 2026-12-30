@@ -1,0 +1,83 @@
+:host {
+    display: block;
+    margin: 1em 0;
+    min-width: 0;
+}
+.code-block {
+    display: flex;
+    overflow: auto;
+    padding: 1em;
+    color: var(--code-highlight-color, #c9d1d9);
+    background: var(--code-highlight-background, #0d1117);
+    border: 1px solid #30363d;
+    border-radius: 6px;
+}
+pre {
+    margin: 0;
+    font: 14px / 1.5 monospace;
+    white-space: pre;
+    tab-size: 4;
+}
+code {
+    font: inherit;
+}
+.line-numbers {
+    flex: none;
+    margin-right: 1em;
+    padding-right: 1em;
+    border-right: 1px solid #30363d;
+    color: #8b949e;
+    text-align: right;
+    user-select: none;
+}
+.source {
+    flex: 1;
+    padding: 0;
+}
+.token-keyword,
+.token-literal {
+    color: #ff7b72;
+}
+.token-function {
+    color: #d2a8ff;
+}
+.token-number,
+.token-selector {
+    color: #79c0ff;
+}
+.token-string {
+    color: #a5d6ff;
+}
+.token-comment {
+    color: #8b949e;
+    font-style: italic;
+}
+.token-tag {
+    color: #7ee787;
+}
+.token-type,
+.token-attribute {
+    color: #ffa657;
+}
+.token-meta {
+    color: #79c0ff;
+}
+
+.token-variable {
+    color: #ffa657;
+}
+.token-operator {
+    color: #ff7b72;
+}
+.token-punctuation {
+    color: #c9d1d9;
+}
+code::selection,
+code span::selection {
+    background: #264f78;
+}
+
+// Keep the final empty line aligned without adding source text.
+code::after {
+    content: '\200b';
+}

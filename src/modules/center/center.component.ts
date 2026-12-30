@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatTabGroup, MatTab } from '@angular/material/tabs';
-import { HighlightAuto } from 'ngx-highlightjs';
-import { HighlightLineNumbers } from 'ngx-highlightjs/line-numbers';
+import { CodeHighlightComponent } from '@kidwen/components';
 import { absoluteCode, absoluteMarginAutoCode, flexCode, tableCode } from './center.code';
 
 @Component({
@@ -13,8 +12,7 @@ import { absoluteCode, absoluteMarginAutoCode, flexCode, tableCode } from './cen
     imports: [
         MatTabGroup,
         MatTab,
-        HighlightAuto,
-        HighlightLineNumbers,
+        CodeHighlightComponent,
     ],
 })
 

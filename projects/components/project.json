@@ -1,0 +1,34 @@
+{
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "name": "components",
+    "projectType": "library",
+    "sourceRoot": "projects/components/src",
+    "prefix": "lib",
+    "targets": {
+        "build": {
+            "executor": "@angular-devkit/build-angular:ng-packagr",
+            "options": {
+                "tsConfig": "projects/components/tsconfig.lib.json",
+                "project": "projects/components/ng-package.json"
+            },
+            "configurations": {
+                "production": {
+                    "tsConfig": "projects/components/tsconfig.lib.prod.json"
+                },
+                "development": {}
+            },
+            "defaultConfiguration": "production",
+            "outputs": ["{workspaceRoot}/dist/components"]
+        },
+        "lint": {
+            "executor": "@angular-eslint/builder:lint",
+            "options": {
+                "lintFilePatterns": [
+                    "projects/components/**/*.ts",
+                    "projects/components/**/*.html"
+                ]
+            },
+            "outputs": ["{options.outputFile}"]
+        }
+    }
+}

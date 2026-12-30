@@ -2,8 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { User } from 'src/models';
 import { UserService } from 'src/services';
-import { HighlightAuto } from 'ngx-highlightjs';
-import { HighlightLineNumbers } from 'ngx-highlightjs/line-numbers';
+import { CodeHighlightComponent } from '@kidwen/components';
 import { AsyncPipe } from '@angular/common';
 import { code } from './template-variables.code';
 
@@ -12,7 +11,7 @@ import { code } from './template-variables.code';
     templateUrl: './template-variables.component.html',
     styleUrls: ['./template-variables.component.scss'],
     standalone: true,
-    imports: [HighlightAuto, HighlightLineNumbers, AsyncPipe],
+    imports: [CodeHighlightComponent, AsyncPipe],
 })
 export class TemplateVariablesComponent {
     private userService = inject(UserService);

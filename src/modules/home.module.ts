@@ -4,8 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTabsModule } from '@angular/material/tabs';
 
-import { HighlightAuto } from 'ngx-highlightjs';
-import { HighlightLineNumbers } from 'ngx-highlightjs/line-numbers';
+import { CodeHighlightComponent } from '@kidwen/components';
 import { AnimateComponent } from './animate/animate.component';
 import { CenterComponent } from './center/center.component';
 import { ChildComponent } from './chang-detection/child/child.component';
@@ -30,8 +29,7 @@ import { RouteComponent } from './route/route.component';
     FormsModule,
     MatTabsModule,
     MatButtonModule,
-    HighlightAuto,
-    HighlightLineNumbers,
+    CodeHighlightComponent,
     AnimateComponent,
     CenterComponent,
     HomeComponent,

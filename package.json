@@ -7,11 +7,12 @@
         "build": "nx exec -- _build",
         "build:layout": "nx build layout",
         "lint": "nx run-many --all --target=lint",
-        "_build": "npm run build:layout && nx build",
+        "_build": "npm run build:layout && npm run build:components && nx build",
         "deploy": "npm run ng deploy --base-href=/web-style/",
         "upgrade": "nx migrate latest && nx migrate --run-migrations",
         "postinstall": "git config core.hooksPath .githooks",
-        "rest:nxcache": "npx nx reset"
+        "rest:nxcache": "npx nx reset",
+        "build:components": "nx build components"
     },
     "private": true,
     "dependencies": {
@@ -27,7 +28,6 @@
         "@angular/router": "18.2.13",
         "animate.css": "^4.1.1",
         "eva-icons": "^1.1.3",
-        "ngx-highlightjs": "^12.0.0",
         "open-props": "^1.7.10",
         "rxjs": "^7.8.2",
         "tslib": "^2.6.2",

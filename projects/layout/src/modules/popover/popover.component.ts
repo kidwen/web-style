@@ -10,7 +10,7 @@ import { Component, Input } from '@angular/core';
 export class PopoverComponent {
 
     @Input()
-    public content: string;
+    public content?: string;
     @Input()
     public placement: 'top' | 'bottom' | 'left' | 'right' = 'bottom';
 

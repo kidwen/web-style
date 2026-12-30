@@ -1,22 +1,19 @@
 {
     "compilerOptions": {
-        "baseUrl": "./",
+        "rootDir": "./",
         "outDir": "./dist/out-tsc",
         "sourceMap": true,
         "declaration": false,
-        "downlevelIteration": true,
         "experimentalDecorators": true,
         "emitDecoratorMetadata": true,
         "module": "es2020",
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "noFallthroughCasesInSwitch": true,
         "noImplicitReturns": true,
         "noImplicitAny": true,
         "noImplicitThis": true,
         "importHelpers": true,
-        "allowSyntheticDefaultImports": true,
         "target": "ES2022",
-        "esModuleInterop": true,
         "noUnusedLocals": true,
         "typeRoots": [
             "node_modules/@types"
@@ -27,7 +24,10 @@
         ],
         "paths": {
             "@kidwen/layout": [
-                "projects/layout/src/public-api.ts"
+                "./projects/layout/src/public-api.ts"
+            ],
+            "src/*": [
+                "./src/*"
             ]
         },
         "useDefineForClassFields": false

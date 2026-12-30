@@ -13,7 +13,7 @@ export class PopoverDirective {
 
 
     @Input()
-    public content: string;
+    public content?: string;
 
     @Input()
     public set libPopover(value: string) {
@@ -24,7 +24,7 @@ export class PopoverDirective {
     @Input()
     public libPopoverPosition: PopoverPosition = 'top';
 
-    private componentRef: ComponentRef<PopoverComponent>;
+    private componentRef?: ComponentRef<PopoverComponent>;
 
     public ngOnInit(): void {
         const embeddedViewRef = this.viewContainerRef.createEmbeddedView(this.templateRef);

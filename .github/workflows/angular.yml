@@ -1,47 +1,58 @@
-# This workflow will do a clean install of node dependencies, build the source code and run tests across different versions of node
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
-
-name: Angular-CI
+name: Angular CI and Pages
 
 on:
   push:
-    branches: [dev, master]
+    branches: [dev]
   pull_request:
-    branches: [dev, master]
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
+    env:
+      NX_DAEMON: 'false'
     steps:
       - uses: actions/checkout@v4
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v3
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
-      - name: Cache node Modules
-        uses: actions/cache@v4
-        env:
-          cache-name: cache-node-modules
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint code
+        run: npm run lint
+      - name: Build layout
+        run: npm run build:layout
+      - name: Build app for Pages
+        run: npx nx build style-app --configuration=production --base-href=/
+      - name: Prepare SPA fallback
+        run: cp dist/style-app/index.html dist/style-app/404.html
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
+        uses: actions/upload-pages-artifact@v3
         with:
-          # npm cache files are stored in `~/.npm` on linux/macOS
-          path: ~/npm
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-
-      - name: Authenticate with GitHub package registry
-        run: echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" > ~/.npmrc
-      - name: Install Dependencies
-        run: yarn
-      - name: Lint Code
-        run: yarn lint
-      - name: Build App
-        run: yarn build
-      # - name: Prepare and deploy
-        # run: npx angular-cli-ghpages --dir=/dist/web-style
-        # env:
-        #   CI: true
-        #   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        # npm run ng -- deploy --base-href=/web-style/ --name="Kidwen" --email=xuqiujia2020@outlook.com
+          path: dist/style-app
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -37,7 +37,7 @@ jobs:
         run: cp dist/style-app/index.html dist/style-app/404.html
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist/style-app
 

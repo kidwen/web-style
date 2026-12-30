@@ -38,7 +38,7 @@
         "@angular-devkit/core": "19.2.2",
         "@angular-devkit/schematics": "18.2.13",
         "@angular-eslint/builder": "19.2.1",
-        "@angular/cli": "~18.2.13",
+        "@angular/cli": "~22.3.2",
         "@angular/compiler-cli": "18.2.13",
         "@angular/language-service": "18.2.13",
         "@kidwen/eslint-config-angular": "^18.0.0",

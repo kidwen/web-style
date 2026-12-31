@@ -130,7 +130,6 @@ export class RxjsComponent implements OnInit, OnDestroy {
  * 同时保证函数内部的 state 始终是 number。这里不能改成捕获外部 this 的箭头函数。
  */
 function task(this: SchedulerAction<number>, state: number = 0): void {
-    // eslint-disable-next-line no-invalid-this
     // 复用当前 Action，约 1000ms 后再次执行，状态依次为 1、2、3……。
     // 当前示例仅更新调度状态，没有把状态输出到控制台或页面。
     this.schedule(state + 1, 1000);
@@ -145,7 +144,6 @@ function addHeight(this: SchedulerAction<number>, height: number = 0): void {
     if (div) {
         // 直接更新 DOM 样式，不依赖 Angular 模板绑定或变更检测。
         div.style.height = `${height}px`;
-        // eslint-disable-next-line no-invalid-this
         // 省略延迟时默认为 0，下一次动画帧继续执行，高度每次增加 0.1px。
         // 这是按帧累加的动画，总时长会随屏幕刷新率和浏览器调度情况变化。
         this.schedule(height + 0.1);
